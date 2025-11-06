@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Prompt Optimizer Bot</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<div class="chat-wrapper">
+  <div class="header">
+    <div>Prompt Optimizer</div>
+    <button id="clearBtn">🧹 Clear</button>
+  </div>
+
+  <div id="chatWindow" class="chat-window">
+    <div class="invite bot-message">
+      <div class="avatar bot-avatar">🤖</div>
+      <div class="bubble">
+        Hi! I'm your Prompt Optimizer Bot. Paste your prompt below, and I’ll make it better for you.
+      </div>
+    </div>
+  </div>
+
+  <div class="input-bar">
+    <textarea id="userInput" placeholder="Type or paste your prompt here..." rows="2"></textarea>
+    <button id="sendButton" aria-label="Send message">➤</button>
+  </div>
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>

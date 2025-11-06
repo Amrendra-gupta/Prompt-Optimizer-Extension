@@ -1,0 +1,162 @@
+body {
+  margin: 0;
+  background-color: #f7f8fa;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  width: 380px;
+  height: 520px;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background-color: #007bff;
+  color: white;
+  font-weight: 600;
+  border-bottom: 1px solid #0056b3;
+  font-size: 1.1rem;
+}
+
+#clearBtn {
+  background-color: white;
+  color: #007bff;
+  border: none;
+  border-radius: 6px;
+  padding: 5px 10px;
+  cursor: pointer;
+  font-size: 0.65em;
+  font-weight: 500;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+#clearBtn:hover {
+  background-color: #0056b3;
+  color: white;
+}
+
+.chat-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: space-between;
+}
+
+.chat-window {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.message, .invite {
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.bot-message .bubble {
+  background-color: #ffffff;
+  color: #1c1e21;
+}
+
+.user-message {
+  justify-content: flex-end;
+}
+
+.user-message .bubble {
+  background-color: #007bff;
+  color: #fff;
+}
+
+.bubble {
+  padding: 8px 12px;
+  border-radius: 16px;
+  max-width: 75%;
+  font-size: 1.05em;
+  line-height: 1.4;
+  word-wrap: break-word;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.avatar {
+  font-size: 1.2em;
+  user-select: none;
+}
+
+.input-bar {
+  display: flex;
+  border-top: 1px solid #ddd;
+  padding: 8px;
+  background-color: #ffffff;
+  align-items: center;
+}
+
+textarea {
+  flex: 1;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  padding: 8px 10px;
+  resize: none;
+  max-height: 100px;
+  font-size: 1em;
+  font-family: inherit;
+  outline: none;
+}
+
+textarea:focus {
+  border-color: #007bff;
+}
+
+#sendButton {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  margin-left: 8px;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+#sendButton:hover {
+  background-color: #0056b3;
+}
+
+.copy-btn {
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 8px;
+  margin-top: 6px;
+  font-size: 0.8em;
+  cursor: pointer;
+}
+
+.copy-btn:hover {
+  background-color: #3e8e41;
+}
+
+.loading-dots span {
+  animation: blink 1.4s infinite both;
+}
+
+.loading-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.loading-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes blink {
+  0%, 80%, 100% { opacity: 0; }
+  40% { opacity: 1; }
+}
