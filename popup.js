@@ -64,15 +64,28 @@ document.addEventListener("DOMContentLoaded", () => {
     const messages = [];
     chatWindow.querySelectorAll(".message").forEach((msg) => {
       const role = msg.classList.contains("user-message") ? "user" : "bot";
-      const text = msg.querySelector(".bubble")?.innerText || "";
+      const bubble = msg.querySelector(".bubble");
+  
+      if (!bubble) return;
+  
+      const bubbleClone = bubble.cloneNode(true);
+  
+      bubbleClone.querySelectorAll(".copy-btn").forEach((btn) => btn.remove());
+      bubbleClone.querySelectorAll("br").forEach((br) => {
+        if (br.nextElementSibling?.classList.contains("copy-btn")) br.remove();
+      });
+  
+      const text = bubbleClone.innerText.trim();
       messages.push({ role, text });
     });
+  
     try {
       await chrome.storage.local.set({ [STORAGE_KEY]: messages });
     } catch (err) {
       console.warn("⚠️ Failed to save chat history:", err);
     }
   }
+
 
   async function loadHistory() {
     try {
@@ -151,3 +164,4 @@ document.addEventListener("DOMContentLoaded", () => {
 
   loadHistory();
 });
+
